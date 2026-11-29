@@ -1,0 +1,13 @@
+# Python >= 3.10 (zalecany 3.11 lub 3.12)
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.5        # natywna obsługa NaN w drzewach i lasach losowych
+xgboost>=2.1.4          # zgodność z API tagów scikit-learn >= 1.6
+shap>=0.46
+matplotlib>=3.8
+joblib>=1.3
+# Jupyter / VS Code
+ipykernel>=6.29
+nbformat>=5.9
+nbclient>=0.10           # scripts/run_all.py

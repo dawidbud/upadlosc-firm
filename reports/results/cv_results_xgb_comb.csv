@@ -1,0 +1,2 @@
+mean_test_pr_auc,std_test_pr_auc,mean_test_roc_auc,std_test_roc_auc,mean_train_pr_auc,mean_train_roc_auc
+0.7713303361732549,0.04425889363574855,0.9513100233100232,0.014308945852738486,1.0,1.0

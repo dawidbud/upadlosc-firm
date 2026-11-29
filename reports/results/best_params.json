@@ -1,0 +1,50 @@
+{
+  "dummy": {},
+  "altman_z": {},
+  "logit_altman": {
+    "clf__C": 0.4206039057901998,
+    "clf__class_weight": null
+  },
+  "logit_all": {
+    "clf__C": 1.1435780278433403,
+    "clf__class_weight": null
+  },
+  "tree": {
+    "ccp_alpha": 0.003,
+    "class_weight": null,
+    "criterion": "entropy",
+    "max_depth": 8,
+    "min_samples_leaf": 9
+  },
+  "rf": {
+    "min_samples_leaf": 8,
+    "max_samples": null,
+    "max_features": 0.5,
+    "max_depth": 16,
+    "class_weight": null
+  },
+  "xgb": {
+    "colsample_bytree": 0.725586780824546,
+    "gamma": 0.0,
+    "learning_rate": 0.12344617862954897,
+    "max_depth": 3,
+    "min_child_weight": 0.5595427004401333,
+    "n_estimators": 841,
+    "reg_lambda": 0.12284568004017785,
+    "scale_pos_weight": 13.414634146341463,
+    "subsample": 0.7440762565645052
+  },
+  "mlp": {
+    "clf__alpha": 0.0007459343285726547,
+    "clf__batch_size": 64,
+    "clf__hidden_layer_sizes": [
+      64
+    ],
+    "clf__learning_rate_init": 0.0036256176345762273
+  },
+  "logit_all_comb": {
+    "clf__C": 0.9846738873614566,
+    "clf__class_weight": null
+  },
+  "xgb_comb": {}
+}

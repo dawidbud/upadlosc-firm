@@ -1,0 +1,18 @@
+# Dane surowe (pobierane skryptem z UCI) i wytrenowane modele (odtwarzalne)
+data/raw/
+models/*.joblib
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Systemowe / edytory
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

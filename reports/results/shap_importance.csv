@@ -1,0 +1,65 @@
+cecha,etykieta,średnie |SHAP|,ranking
+Attr27,X27 zysk z działalności operacyjnej / koszty finansowe,2.3071644,1
+Attr21,X21 przychody (rok n) / przychody (rok n−1),1.6054444,2
+Attr39,X39 zysk ze sprzedaży / przychody ze sprzedaży,1.1164181,3
+Attr58,X58 koszty ogółem / przychody ogółem,0.9646282,4
+Attr46,X46 (aktywa obrotowe − zapasy) / zobowiązania krótkotermino…,0.9388369,5
+Attr34,X34 koszty operacyjne / zobowiązania ogółem,0.8393257,6
+Attr9,X9 przychody ze sprzedaży / aktywa ogółem,0.6923652,7
+Attr36,X36 przychody ogółem / aktywa ogółem,0.63654846,8
+Attr33,X33 koszty operacyjne / zobowiązania krótkoterminowe,0.59879655,9
+Attr35,X35 zysk ze sprzedaży / aktywa ogółem,0.5891096,10
+Attr24,X24 zysk brutto (z 3 lat) / aktywa ogółem,0.5723246,11
+Attr43,X43 rotacja należności + rotacja zapasów (w dniach),0.56152946,12
+Attr25,X25 (kapitał własny − kapitał zakładowy) / aktywa ogółem,0.50131905,13
+Attr61,X61 przychody ze sprzedaży / należności,0.4714386,14
+Attr40,X40 (aktywa obrotowe − zapasy − należności) / zobowiązania …,0.45030746,15
+Attr60,X60 przychody ze sprzedaży / zapasy,0.42724752,16
+Attr63,X63 przychody ze sprzedaży / zobowiązania krótkoterminowe,0.40896726,17
+Attr49,X49 EBITDA (zysk operacyjny − amortyzacja) / przychody ze s…,0.40497085,18
+Attr55,X55 kapitał obrotowy (wartość bezwzględna),0.40441236,19
+Attr26,X26 (zysk netto + amortyzacja) / zobowiązania ogółem,0.40328118,20
+Attr13,X13 (zysk brutto + amortyzacja) / przychody ze sprzedaży,0.38826558,21
+Attr32,X32 (zobowiązania bieżące × 365) / koszt sprzedanych produk…,0.38800013,22
+Attr47,X47 (zapasy × 365) / koszt sprzedanych produktów,0.3828055,23
+Attr54,X54 kapitał stały / aktywa trwałe,0.35427955,24
+Attr38,X38 kapitał stały / aktywa ogółem,0.3509338,25
+Attr48,X48 EBITDA (zysk operacyjny − amortyzacja) / aktywa ogółem,0.34954363,26
+Attr30,X30 (zobowiązania ogółem − środki pieniężne) / przychody ze…,0.34520736,27
+Attr11,X11 (zysk brutto + zyski nadzwyczajne + koszty finansowe) /…,0.34401974,28
+Attr64,X64 przychody ze sprzedaży / aktywa trwałe,0.31659794,29
+Attr53,X53 kapitał własny / aktywa trwałe,0.3028038,30
+Attr45,X45 zysk netto / zapasy,0.30114132,31
+Attr6,X6 zyski zatrzymane / aktywa ogółem,0.29997578,32
+Attr37,X37 (aktywa obrotowe − zapasy) / zobowiązania długoterminowe,0.29608646,33
+Attr41,X41 zobowiązania ogółem / ((zysk operacyjny + amortyzacja) …,0.274236,34
+Attr56,X56 (przychody − koszt sprzedanych produktów) / przychody,0.26038656,35
+Attr62,X62 (zobowiązania krótkoterminowe × 365) / przychody ze spr…,0.26035705,36
+Attr28,X28 kapitał obrotowy / aktywa trwałe,0.24893568,37
+Attr5,X5 [(środki pieniężne + krótkoterm. pap. wart. + należności…,0.20235328,38
+Attr16,X16 (zysk brutto + amortyzacja) / zobowiązania ogółem,0.1968104,39
+Attr57,X57 (aktywa obrotowe − zapasy − zobow. krótkoterm.) / (przy…,0.1910681,40
+Attr22,X22 zysk z działalności operacyjnej / aktywa ogółem,0.19011919,41
+Attr44,X44 (należności × 365) / przychody ze sprzedaży,0.1838058,42
+Attr20,X20 (zapasy × 365) / przychody ze sprzedaży,0.16064507,43
+Attr52,X52 (zobowiązania krótkoterminowe × 365) / koszt sprzedanyc…,0.15943877,44
+Attr3,X3 kapitał obrotowy / aktywa ogółem,0.1585197,45
+Attr29,X29 logarytm aktywów ogółem,0.15762281,46
+Attr51,X51 zobowiązania krótkoterminowe / aktywa ogółem,0.15407585,47
+Attr50,X50 aktywa obrotowe / zobowiązania ogółem,0.1481296,48
+Attr15,X15 (zobowiązania ogółem × 365) / (zysk brutto + amortyzacj…,0.1383522,49
+Attr42,X42 zysk z działalności operacyjnej / przychody ze sprzedaży,0.13396935,50
+Attr10,X10 kapitał własny / aktywa ogółem,0.12044289,51
+Attr4,X4 aktywa obrotowe / zobowiązania krótkoterminowe,0.11889627,52
+Attr59,X59 zobowiązania długoterminowe / kapitał własny,0.11338105,53
+Attr14,X14 (zysk brutto + odsetki) / aktywa ogółem,0.109791905,54
+Attr8,X8 wartość księgowa kapitału własnego / zobowiązania ogółem,0.10369494,55
+Attr12,X12 zysk brutto / zobowiązania krótkoterminowe,0.09683585,56
+Attr19,X19 zysk brutto / przychody ze sprzedaży,0.09363379,57
+Attr7,X7 EBIT / aktywa ogółem,0.0831722,58
+Attr1,X1 zysk netto / aktywa ogółem,0.07668686,59
+Attr23,X23 zysk netto / przychody ze sprzedaży,0.075860046,60
+Attr17,X17 aktywa ogółem / zobowiązania ogółem,0.07090445,61
+Attr31,X31 (zysk brutto + odsetki) / przychody ze sprzedaży,0.060086787,62
+Attr2,X2 zobowiązania ogółem / aktywa ogółem,0.039679043,63
+Attr18,X18 zysk brutto / aktywa ogółem,0.03111869,64
