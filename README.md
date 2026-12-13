@@ -38,7 +38,7 @@ Notatniki:
 4. `04_xai_shap`: wyjaśnienia SHAP
 5. `05_test_odpornosci`: zmiana horyzontu (plot twist) i inne założenia kosztowe
 
-Funkcje wspólne dla notatników są w `src/bankruptcy/`, wykresy w `reports/figures/`, tabele w `reports/results/`, a prezentacja w `slides/prezentacja.pptx`.
+Funkcje wspólne dla notatników są w `src/bankruptcy/`, wytrenowane modele w `models/`, wykresy w `reports/figures/`, tabele w `reports/results/`, a prezentacja w `slides/prezentacja.pptx`.
 
 ## Metodologia
 

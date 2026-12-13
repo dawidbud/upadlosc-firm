@@ -1,6 +1,6 @@
-# Dane surowe (pobierane skryptem z UCI) i wytrenowane modele (odtwarzalne)
+# Dane surowe (pobierane skryptem z UCI)
 data/raw/
-models/*.joblib
+
 
 # Python / Jupyter
 __pycache__/
