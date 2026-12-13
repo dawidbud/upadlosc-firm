@@ -7,8 +7,7 @@ from scipy.stats import spearmanr
 
 from .data import FEATURE_DESCRIPTIONS_PL, display_name
 
-# Krótkie komentarze ekonomiczne – drukowane automatycznie dla najważniejszych cech.
-# (teoria analizy finansowej; kierunek wpływu w danych należy zawsze sprawdzić na wykresie SHAP)
+# oczekiwany kierunek wpływu wg teorii
 ECONOMIC_NOTES_PL = {
     "Attr1": "ROA netto – podstawowa miara rentowności majątku.",
     "Attr2": "Wskaźnik zadłużenia ogólnego – im wyższy, tym mniejszy bufor kapitału własnego.",
@@ -59,13 +58,7 @@ def economic_note(col: str) -> str:
 
 
 def xgb_shap_values(model, X: pd.DataFrame):
-    """Dokładne wartości TreeSHAP liczone natywnie przez XGBoost (`pred_contribs=True`).
-
-    To ten sam algorytm co `shap.TreeExplainer` (Lundberg i in., 2020), ale liczony przez
-    bibliotekę XGBoost – odporny na niezgodności wersji xgboost/shap. Jednostka: log-odds.
-
-    Zwraca (values [n × p], base_values [n], max_additivity_error).
-    """
+    """Dokładne wartości TreeSHAP liczone natywnie przez XGBoost (`pred_contribs=True`)."""
     import xgboost as xgb
 
     booster = model.get_booster()
@@ -101,14 +94,7 @@ def sigmoid(z):
 
 
 def describe_effect(values, X: pd.DataFrame, col: str, min_gap: float = 0.1) -> str:
-    """Opis słowny wpływu cechy: siła, kierunek, kształt i efekt braków.
-
-    Kierunek wyznaczamy z różnicy średniego SHAP między górnym a dolnym decylem wartości
-    (wynik „netto”: co dzieje się z ryzykiem, gdy wskaźnik jest wysoki zamiast niski).
-    Sam ρ Spearmana bywa mylący przy zależnościach niemonotonicznych (np. X27 – pokrycie
-    kosztów finansowych, gdzie skrajnie ujemne wartości oznaczają duże straty, a wartości
-    bliskie zera – mały dług), dlatego służy tylko do oceny, czy zależność jest monotoniczna.
-    """
+    """Opis słowny wpływu cechy: siła, kierunek, kształt i efekt braków."""
     j = list(X.columns).index(col)
     v, x = values[:, j], X[col].to_numpy()
     rank = int((np.abs(values).mean(0) > np.abs(v).mean()).sum()) + 1

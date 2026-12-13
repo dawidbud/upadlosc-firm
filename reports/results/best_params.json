@@ -41,10 +41,5 @@
       64
     ],
     "clf__learning_rate_init": 0.0036256176345762273
-  },
-  "logit_all_comb": {
-    "clf__C": 0.9846738873614566,
-    "clf__class_weight": null
-  },
-  "xgb_comb": {}
+  }
 }

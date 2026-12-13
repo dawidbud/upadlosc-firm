@@ -8,16 +8,8 @@ from sklearn.metrics import average_precision_score, brier_score_loss, confusion
 from . import config as C
 
 
-# --------------------------------------------------------------------------------------
-# Krzywa kosztu i progi
-# --------------------------------------------------------------------------------------
 def threshold_table(y: np.ndarray, score: np.ndarray, c_fn: float = C.COST_FN, c_fp: float = C.COST_FP) -> pd.DataFrame:
-    """Dla każdego kandydującego progu: TP, FP, TN, FN, koszt, F1.
-
-    Konwencja: predykcja 1 (score >= próg) = „wysokie ryzyko → odrzuć wniosek”.
-    Progi kandydujące to środki między kolejnymi unikalnymi wartościami score
-    (+ skrajne: „odrzuć wszystkich” i „akceptuj wszystkich”).
-    """
+    """Dla każdego kandydującego progu: TP, FP, TN, FN, koszt, F1."""
     y = np.asarray(y).astype(int)
     s = np.asarray(score, dtype=float)
     u = np.unique(s)
@@ -43,9 +35,6 @@ def f1_optimal_threshold(y, score) -> float:
     return float(t.loc[t["f1"].idxmax(), "threshold"])
 
 
-# --------------------------------------------------------------------------------------
-# Metryki
-# --------------------------------------------------------------------------------------
 def accept_all_cost(y, c_fn: float = C.COST_FN) -> float:
     """Koszt polityki „akceptuj wszystkich” (brak modelu): każda upadłość = strata LGD × EAD."""
     return float(np.sum(y) * c_fn)
@@ -87,9 +76,6 @@ def evaluate_many(y, scores: dict, thresholds: dict, **kwargs) -> pd.DataFrame:
     return pd.DataFrame(rows).T
 
 
-# --------------------------------------------------------------------------------------
-# Bootstrap
-# --------------------------------------------------------------------------------------
 def _stratified_indices(y: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     pos, neg = np.flatnonzero(y == 1), np.flatnonzero(y == 0)
     return np.concatenate([rng.choice(pos, len(pos)), rng.choice(neg, len(neg))])
@@ -105,15 +91,7 @@ def bootstrap(
     c_fn: float = C.COST_FN,
     c_fp: float = C.COST_FP,
 ):
-    """Stratyfikowany bootstrap zbioru testowego (stała liczba upadłych w każdej próbie).
-
-    Zwraca:
-      ci   – średnia i 95% przedział percentylowy dla ROC-AUC, PR-AUC i kosztu/firmę,
-      diff – różnice sparowane (model − benchmark) z 95% CI i odsetkiem prób, w których
-             model NIE jest lepszy (empiryczne „p”).
-    Progi decyzji są stałe (wybrane wcześniej na treningu) – bootstrap mierzy tylko
-    niepewność wynikającą z małej liczby upadłości w teście.
-    """
+    """Stratyfikowany bootstrap zbioru testowego (stała liczba upadłych w każdej próbie)."""
     y = np.asarray(y).astype(int)
     rng = np.random.default_rng(seed)
     names = list(scores)

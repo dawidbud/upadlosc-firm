@@ -1,8 +1,4 @@
-"""Spójny styl wykresów (matplotlib) i wykresy wielokrotnego użytku.
-
-Kolory modeli są stałe w całym projekcie (kolor = model, nie ranking), paleta
-kategoryczna jest walidowana pod kątem daltonizmu; teksty w neutralnych odcieniach.
-"""
+"""Spójny styl wykresów (matplotlib) i wykresy wielokrotnego użytku."""
 from __future__ import annotations
 
 import matplotlib as mpl
@@ -21,7 +17,6 @@ GRID = "#e6e6e6"
 AXIS = "#999999"
 NEUTRAL = "#8a8a8a"
 
-# Paleta kategoryczna (kolejność stała): niebieski, pomarańczowy, morski, żółty, magenta, zielony, fiolet, czerwień
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 
 MODEL_COLORS = {
@@ -31,8 +26,6 @@ MODEL_COLORS = {
     "rf": PALETTE[3],
     "mlp": PALETTE[4],
     "tree": PALETTE[5],
-    "xgb_comb": PALETTE[6],
-    "logit_all_comb": PALETTE[7],
     "altman_z": NEUTRAL,
     "dummy": "#bdbdbd",
 }
@@ -89,9 +82,6 @@ def label(name: str) -> str:
     return MODEL_LABELS.get(name, name)
 
 
-# --------------------------------------------------------------------------------------
-# Krzywe ROC i PR
-# --------------------------------------------------------------------------------------
 def plot_roc_pr(y, scores: dict, title_suffix: str = ""):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
     for name, s in scores.items():
@@ -115,9 +105,6 @@ def plot_roc_pr(y, scores: dict, title_suffix: str = ""):
     return fig
 
 
-# --------------------------------------------------------------------------------------
-# Macierz pomyłek
-# --------------------------------------------------------------------------------------
 def plot_confusion(ax, tn: int, fp: int, fn: int, tp: int, title: str) -> None:
     cm = np.array([[tn, fp], [fn, tp]])
     pct = cm / cm.sum(axis=1, keepdims=True)
@@ -135,9 +122,6 @@ def plot_confusion(ax, tn: int, fp: int, fn: int, tp: int, title: str) -> None:
     ax.set_title(title, fontsize=10)
 
 
-# --------------------------------------------------------------------------------------
-# Koszt vs próg
-# --------------------------------------------------------------------------------------
 def plot_cost_curve(ax, y, scores: dict, thresholds: dict, n_firms: int | None = None) -> None:
     from .evaluation import accept_all_cost, threshold_table
 
@@ -147,7 +131,6 @@ def plot_cost_curve(ax, y, scores: dict, thresholds: dict, n_firms: int | None =
         t = full[(full["threshold"] >= 0) & (full["threshold"] <= 1)]
         color = MODEL_COLORS.get(name, NEUTRAL)
         ax.plot(t["threshold"], t["cost"] / n / 1000, color=color, label=label(name))
-        # koszt przy progu wybranym na treningu (punkt): pierwszy próg kandydujący >= wybrany
         thr = thresholds[name]
         pred = np.asarray(s) >= thr
         yy = np.asarray(y)

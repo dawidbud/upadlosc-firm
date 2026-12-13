@@ -20,7 +20,6 @@ from sklearn.tree import DecisionTreeClassifier
 from . import config as C
 from .features import altman_zprime, make_linear_preprocessor
 
-# Kolejność i etykiety modeli w tabelach i na wykresach
 MODEL_LABELS = {
     "dummy": "Dummy (częstość klasy)",
     "altman_z": "Altman Z′ (stałe wagi)",
@@ -30,24 +29,17 @@ MODEL_LABELS = {
     "rf": "Random Forest",
     "xgb": "XGBoost",
     "mlp": "MLP (sieć neuronowa)",
-    "logit_all_comb": "Logit – 64 + kombinacje",
-    "xgb_comb": "XGBoost + kombinacje",
 }
 BENCHMARK = "logit_altman"
 
 
 class AltmanZPrimeClassifier(ClassifierMixin, BaseEstimator):
-    """Z' Altmana ze stałymi wagami; uczona jest tylko kalibracja (logit na samym Z').
-
-    Dzięki temu klasyczny model jest „zwykłym” klasyfikatorem sklearn (predict_proba),
-    a jego wagi nie są dopasowywane do naszych danych – to czysty benchmark z literatury.
-    """
+    """Z' Altmana ze stałymi wagami; uczona jest tylko kalibracja (logit na samym Z')."""
 
     def fit(self, X, y):
         z = altman_zprime(pd.DataFrame(X))
         self.z_median_ = float(np.nanmedian(z))
-        # Z' ma ekstremalne wartości (np. X8 przy zobowiązaniach bliskich zeru) – do kalibracji
-        # przycinamy je do percentyli 1–99 treningu; ranking firm się nie zmienia.
+        # przycięcie skrajnych wartości Z' do percentyli 1-99
         self.z_lo_, self.z_hi_ = (float(v) for v in np.nanpercentile(z, [1, 99]))
         z = self._prep(z)
         self.z_mean_, self.z_std_ = z.mean(), z.std() + 1e-12
@@ -72,8 +64,8 @@ class ModelSpec:
     estimator: Any
     param_distributions: dict | None = None
     n_iter: int = 0
-    features: list[str] | None = None  # None = wszystkie 64 wskaźniki
-    search_n_jobs: int = -1  # dla RF/XGB równoległość jest w samym modelu
+    features: list[str] | None = None
+    search_n_jobs: int = -1
     notes: str = ""
 
     @property
@@ -85,7 +77,7 @@ class ModelSpec:
 
 
 def _xgb_classifier(**kwargs):
-    from xgboost import XGBClassifier  # import lokalny: komunikat o braku pakietu tylko gdy potrzebny
+    from xgboost import XGBClassifier
 
     params = dict(
         objective="binary:logistic",
@@ -127,7 +119,7 @@ def build_specs(y_train: np.ndarray) -> dict[str, ModelSpec]:
         ),
         "tree": ModelSpec(
             "tree",
-            DecisionTreeClassifier(random_state=C.SEED),  # natywna obsługa NaN (sklearn >= 1.4)
+            DecisionTreeClassifier(random_state=C.SEED),
             {
                 "max_depth": [2, 3, 4, 5, 6, 8, 10, None],
                 "min_samples_leaf": randint(1, 100),
@@ -154,7 +146,7 @@ def build_specs(y_train: np.ndarray) -> dict[str, ModelSpec]:
         ),
         "xgb": ModelSpec(
             "xgb",
-            None,  # tworzony leniwie (import xgboost)
+            None,
             {
                 "n_estimators": randint(150, 900),
                 "learning_rate": loguniform(0.01, 0.2),
@@ -220,12 +212,7 @@ class TuningResult:
 
 
 def tune(spec: ModelSpec, X: pd.DataFrame, y: np.ndarray, splits: list, verbose: bool = True) -> TuningResult:
-    """RandomizedSearchCV na zbiorze treningowym (stałe foldy grupowe), metryka: PR-AUC.
-
-    Zwraca model z najlepszymi hiperparametrami dopasowany na CAŁYM zbiorze treningowym
-    (refit) oraz statystyki CV najlepszej konfiguracji (także wyniki na foldach treningowych,
-    do diagnozy przeuczenia).
-    """
+    """RandomizedSearchCV na zbiorze treningowym (stałe foldy grupowe), metryka: PR-AUC."""
     Xs = spec.select(X)
     est = get_estimator(spec)
     t0 = time.time()
@@ -247,7 +234,7 @@ def tune(spec: ModelSpec, X: pd.DataFrame, y: np.ndarray, splits: list, verbose:
         res = pd.DataFrame(search.cv_results_)
         best = search.best_index_
         best_est, best_params = search.best_estimator_, search.best_params_
-    else:  # modele bez hiperparametrów: tylko ocena CV + dopasowanie na całym treningu
+    else:
         from sklearn.model_selection import cross_validate
 
         cvres = cross_validate(est, Xs, y, cv=splits, scoring=scoring, return_train_score=True)
@@ -291,9 +278,6 @@ def oof_predict(estimator, X: pd.DataFrame, y: np.ndarray, splits: list) -> np.n
     return cross_val_predict(clone(estimator), X, y, cv=splits, method="predict_proba")[:, 1]
 
 
-# --------------------------------------------------------------------------------------
-# Zapis / odczyt modeli (estymator + lista cech wejściowych)
-# --------------------------------------------------------------------------------------
 def save_model(name: str, estimator, features: list[str] | None) -> None:
     import joblib
 

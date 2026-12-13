@@ -14,9 +14,6 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from . import config as C
 
-# --------------------------------------------------------------------------------------
-# Słownik cech (tłumaczenie definicji X1–X64 z dokumentacji UCI)
-# --------------------------------------------------------------------------------------
 FEATURE_DESCRIPTIONS_PL = {
     "Attr1": "zysk netto / aktywa ogółem",
     "Attr2": "zobowiązania ogółem / aktywa ogółem",
@@ -84,7 +81,6 @@ FEATURE_DESCRIPTIONS_PL = {
     "Attr64": "przychody ze sprzedaży / aktywa trwałe",
 }
 
-# Grupy ekonomiczne – używane w EDA i interpretacji
 FEATURE_GROUPS_PL = {
     "rentowność": [1, 6, 7, 11, 13, 14, 18, 19, 22, 23, 24, 31, 35, 39, 42, 45, 48, 49, 56],
     "zadłużenie i struktura kapitału": [2, 8, 10, 17, 25, 38, 51, 53, 54, 59],
@@ -106,10 +102,7 @@ def feature_group(col: str) -> str:
 def display_name(col: str, width: int = 46) -> str:
     """Krótka etykieta do wykresów, np. 'X27 zysk z działalności operacyjnej / koszty fin…'."""
     if not col.startswith("Attr"):
-        # cechy syntetyczne, np. Attr27_div_Attr46 -> X27 / X46
-        return (
-            col.replace("Attr", "X").replace("_div_", " / ").replace("_mul_", " × ").replace("missing_", "brak: ")
-        )
+        return col.replace("Attr", "X").replace("missing_", "brak: ")
     label = f"X{col[4:]} {FEATURE_DESCRIPTIONS_PL.get(col, '')}"
     return label if len(label) <= width else label[: width - 1] + "…"
 
@@ -126,9 +119,6 @@ def feature_dictionary() -> pd.DataFrame:
     )
 
 
-# --------------------------------------------------------------------------------------
-# Pobieranie i wczytywanie
-# --------------------------------------------------------------------------------------
 def _arff_path(year: int) -> Path:
     return C.DATA_RAW / f"{year}year.arff"
 
@@ -156,7 +146,7 @@ def download_data(force: bool = False, url: str = C.UCI_URL) -> None:
     try:
         with urllib.request.urlopen(url, timeout=120) as resp:
             payload = resp.read()
-    except Exception as exc:  # pragma: no cover - zależne od sieci
+    except Exception as exc:
         raise RuntimeError(
             "Nie udało się pobrać danych automatycznie. Pobierz ręcznie archiwum ze strony\n"
             f"  {C.UCI_PAGE}\n"
@@ -220,16 +210,8 @@ def overview_table(frames: dict[int, pd.DataFrame]) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("plik")
 
 
-# --------------------------------------------------------------------------------------
-# Grupy i podział
-# --------------------------------------------------------------------------------------
 def row_groups(X: pd.DataFrame) -> np.ndarray:
-    """Identyfikator grupy = identyczny wektor cech.
-
-    Zbiór nie zawiera ID firm, ale zawiera zduplikowane rekordy. Wspólny identyfikator
-    gwarantuje, że duplikaty trafią zawsze do tego samego foldu (brak przecieku
-    „ta sama obserwacja w treningu i teście”).
-    """
+    """Identyfikator grupy = identyczny wektor cech."""
     hashes = pd.util.hash_pandas_object(X[C.FEATURES], index=False).to_numpy()
     codes, _ = pd.factorize(hashes)
     return codes
@@ -246,11 +228,7 @@ def make_split(df: pd.DataFrame, seed: int = C.SEED) -> pd.DataFrame:
 
 
 def load_main_split(seed: int = C.SEED, save_if_missing: bool = True):
-    """Zwraca (X_train, X_test, y_train, y_test, groups_train) dla pliku głównego (5year).
-
-    Podział jest zapisywany w data/split_5year.csv, żeby wszystkie notatniki
-    (i wszyscy członkowie zespołu) pracowali na identycznym zbiorze testowym.
-    """
+    """Zwraca (X_train, X_test, y_train, y_test, groups_train) dla pliku głównego (5year)."""
     df = load_year(C.MAIN_YEAR)
     validate_counts(df, C.MAIN_YEAR)
     if C.SPLIT_FILE.exists():
